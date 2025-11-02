@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piel Divina - Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html" aria-label="Inicio">
+          <img src="assets/logo.png" alt="Piel Divina" class="brand-logo"/>
+        </a>
+      </div>
+      <form id="searchForm" class="search">
+        <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="actions">
+        <button class="icon" id="favoritesBtn" title="Favoritos">
+          <span>❤</span>
+          <span class="badge" id="favoritesCount">0</span>
+        </button>
+        <button class="icon" id="cartBtn" title="Carrito">
+          <span>🛒</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        
+      </div>
+    </div>
+    <nav class="menu container">
+      <div class="dropdown">
+        <button class="dropbtn">Información</button>
+        <div class="dropdown-content">
+          <a href="#beneficios">Envíos</a>
+          <a href="#blog">Blog</a>
+        </div>
+      </div>
+      
+
+      <div class="dropdown">
+        <button class="dropbtn">Facial</button>
+        <div class="dropdown-content cols">
+          <a href="products.html?cat=Facial&q=Limpiador">Limpiadores</a>
+          <a href="products.html?cat=Facial&q=Serum|Sérum">Sérums</a>
+          <a href="products.html?cat=Facial&q=Crema|Gel">Cremas y geles</a>
+          <a href="products.html?cat=Facial&q=Mascarilla">Mascarillas</a>
+          <a href="products.html?cat=Facial&q=SPF|Protector">Protección solar</a>
+          <a href="products.html?cat=Facial&q=Contorno">Contorno de ojos</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn">Corporal</button>
+        <div class="dropdown-content">
+          <a href="products.html?cat=Corporal&q=Protector">Protección solar</a>
+          <a href="products.html?cat=Corporal&q=Crema|Loción">Cremas y lociones</a>
+          <a href="products.html?cat=Corporal&q=Exfoliante">Exfoliantes</a>
+          <a href="products.html?cat=Corporal&q=Ducha|Gel de ducha">Geles de ducha</a>
+        </div>
+      </div>
+      
+      
+    </nav>
+  </header>
+
+  <section class="hero container" id="hero">
+    <div class="hero-text">
+      <h1 id="heroTitle">¡Aprovecha nuestras ofertas!</h1>
+      <p id="heroDesc">Encuentra todas las ofertas por tiempo limitado en tus marcas y categorías favoritas.</p>
+      <a id="heroCta" href="#ofertas" class="btn">Ver ofertas</a>
+    </div>
+    <div class="hero-img carousel">
+      <button class="nav prev" aria-label="Anterior" id="heroPrev">‹</button>
+      <img id="heroSlide" class="hero-photo" src="./assets/models/model3-processed.png?v=1" alt="Modelo skincare" onerror="this.onerror=null;this.src='./assets/models/model2-processed.png?v=1';"/>
+      <button class="nav next" aria-label="Siguiente" id="heroNext">›</button>
+      <div class="dots" id="heroDots" aria-label="Indicadores"></div>
+    </div>
+  </section>
+  
+  
+
+  <section class="benefits container" id="beneficios">
+    <div class="benefit">
+      <div class="benefit-icon">🚚</div>
+      <div>
+        <h3>Envíos a toda Bolivia</h3>
+        <p>Envíos seguros a nivel nacional</p>
+      </div>
+    </div>
+    
+    <div class="benefit">
+      <div class="benefit-icon">🛡️</div>
+      <div>
+        <h3>Garantía de Compra</h3>
+        <p>Seguridad y garantía de compra</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+
+  <section class="section container" id="productos">
+    <h2>Novedades para ti</h2>
+    <div class="toolbar">
+      <span id="resultsCount">0 resultados</span>
+    </div>
+    <div class="cards" id="productsGrid"></div>
+    <div class="center"><a class="btn ghost" href="products.html">Todos los productos</a></div>
+  </section>
+
+
+  <section class="section container" id="blog">
+    <h2>Lo Nuevo del Blog</h2>
+    <div class="cards" id="blogGrid"></div>
+    <div class="center"><a class="btn ghost" href="blog.html">Ver más contenido</a></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Navega</h4>
+        <ul>
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#productos">Tienda</a></li>
+          
+          <li><a href="#blog">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="#">Facial</a></li>
+          <li><a href="#">Corporal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dirección</h4>
+        <ul>
+          <li>Bolivia</li>
+          <li>
+            <a class="icon-btn" href="https://www.google.com/maps/place/Av.+Humberto+Asin+Rivero/@-17.4394756,-66.1165578,17z/data=!4m6!3m5!1s0x93e371a2b713f2e7:0x5df23bd05a08fbbc!8m2!3d-17.4401686!4d-66.1164701!16s%2Fg%2F1hhxkpx2c?hl=es" target="_blank" rel="noopener" aria-label="Dirección">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Av. Humberto Asín Rivero
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4>¿Hablamos?</h4>
+        <a class="btn" href="https://wa.me/message/IVJ76WM4JTKIG1" target="_blank" rel="noopener">WhatsApp</a>
+        <div class="socials">
+          <a class="inst" href="https://www.instagram.com/gael.shop26/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+            </svg>
+          </a>
+          <a class="ttk" href="https://www.tiktok.com/@gael_shop26?_t=ZS-90aSSPW7mRY&_r=1" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M21 8.5a6.5 6.5 0 0 1-4.6-1.9V16a5 5 0 1 1-5-5 5.7 5.7 0 0 0 .4 0v3a2.5 2.5 0 1 0 2.5 2.5V2h3a6.5 6.5 0 0 0 3.7 6.5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">© 2025 Piel Divina — Todos los derechos reservados</div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/message/IVJ76WM4JTKIG1" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M19.11 17.36c-.28-.14-1.64-.8-1.89-.89-.25-.09-.43-.14-.61.14-.17.28-.7.89-.86 1.07-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.39-.82-.73-1.37-1.62-1.53-1.9-.16-.28-.02-.43.12-.57.12-.12.28-.32.43-.48.14-.16.18-.28.28-.46.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.46-.16 0-.34-.02-.52-.02s-.48.07-.73.34c-.25.28-.96.94-.96 2.29s.98 2.66 1.12 2.84c.14.18 1.93 2.94 4.68 4.12.65.28 1.16.45 1.56.58.65.21 1.24.18 1.71.11.52-.08 1.64-.67 1.87-1.31.23-.64.23-1.19.16-1.31-.07-.12-.26-.2-.54-.34z"/><path d="M26.62 5.37C24.2 2.93 20.97 1.6 17.6 1.6 9.91 1.6 3.7 7.82 3.7 15.5c0 2.45.64 4.83 1.87 6.94L3.2 30.4l8.14-2.12c2.05 1.12 4.36 1.71 6.72 1.71 7.7 0 13.9-6.22 13.9-13.9 0-3.32-1.3-6.44-3.64-8.86zM18.06 27.1c-2.2 0-4.34-.6-6.22-1.74l-.45-.27-4.84 1.26 1.3-4.71-.29-.48c-1.17-1.94-1.8-4.18-1.8-6.45 0-6.88 5.6-12.47 12.47-12.47 3.33 0 6.47 1.3 8.83 3.66 2.36 2.36 3.66 5.5 3.66 8.83 0 6.88-5.6 12.47-12.47 12.47z"/></svg>
+  </a>
+  <button id="toTop" class="to-top" aria-label="Volver arriba">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function(){
+      var imgEl = document.getElementById('heroSlide');
+      if(!imgEl) return;
+      var container = imgEl.parentElement;
+      var tried = 0;
+      var sources = [
+        './assets/models/model1-new-processed.png?v=4',
+        'assets/models/model1-new-processed.png?v=4',
+        './assets/models/model2-processed.png?v=2'
+      ];
+      function tryNext(){
+        if(tried >= sources.length){
+          container.style.backgroundImage = "url('./assets/models/model1-new-processed.png?v=4')";
+          container.style.backgroundSize = 'contain';
+          container.style.backgroundPosition = 'center';
+          container.style.backgroundRepeat = 'no-repeat';
+          return;
+        }
+        var src = sources[tried++];
+        var probe = new Image();
+        probe.onload = function(){ imgEl.src = src; };
+        probe.onerror = tryNext;
+        probe.src = src;
+      }
+      if(!imgEl.complete || imgEl.naturalWidth === 0){
+        tryNext();
+      }
+    })();
+  </script>
+</body>
+</html>

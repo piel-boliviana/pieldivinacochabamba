@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Producto | Piel Divina - Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html" aria-label="Inicio">
+          <img src="assets/logo.png" alt="Piel Divina" class="brand-logo"/>
+        </a>
+      </div>
+      <form id="searchForm" class="search" onsubmit="return false;">
+        <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+        <button type="button">Buscar</button>
+      </form>
+      <div class="actions">
+        <button class="icon" id="favoritesBtn" title="Favoritos">
+          <span>❤</span>
+          <span class="badge" id="favoritesCount">0</span>
+        </button>
+        <button class="icon" id="cartBtn" title="Carrito">
+          <span>🛒</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section container" id="productDetail">
+    <div class="product-detail">
+      <div class="media">
+        <img id="pdImg" alt="" />
+      </div>
+      <div class="info">
+        <h1 id="pdTitle" class="pd-title"></h1>
+        <div id="pdBrand" class="brand-tag"></div>
+        <div class="pd-price"><span id="pdOld"></span><span id="pdPrice"></span></div>
+        <div class="qty-row">
+          <label for="pdQty">Cantidad</label>
+          <div class="stepper" aria-label="Cantidad">
+            <button type="button" id="pdMinus" aria-label="Menos">−</button>
+            <input id="pdQty" type="number" min="1" value="1">
+            <button type="button" id="pdPlus" aria-label="Más">+</button>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button type="button" id="pdAdd" class="btn large">Añadir al carrito</button>
+          <a id="pdWhatsapp" class="btn ghost large" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+        <div class="pd-badges">
+          <div class="badge-item">🚚 Envíos a toda Bolivia</div>
+          <div class="badge-item">✅ Productos originales</div>
+          <div class="badge-item">🛡️ Garantía de compra</div>
+        </div>
+        <div id="pdMeta" class="pd-meta"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="productInfo">
+    <nav class="tabs" id="pdTabs" aria-label="Información de producto">
+      <button class="active" data-tab="sobre">Sobre el Producto</button>
+      <button data-tab="piel">Tipo de piel</button>
+      <button data-tab="uso">Modo de Uso</button>
+      <button data-tab="comp">Composición</button>
+    </nav>
+    <div class="tab-panels">
+      <div class="panel" id="tab-sobre"></div>
+      <div class="panel" id="tab-piel" hidden></div>
+      <div class="panel" id="tab-uso" hidden></div>
+      <div class="panel" id="tab-comp" hidden></div>
+    </div>
+  </section>
+
+  <section class="section container" id="related">
+    <h2>Productos Relacionados</h2>
+    <div class="cards" id="pdRelated"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Navega</h4>
+        <ul>
+          <li><a href="index.html#hero">Inicio</a></li>
+          <li><a href="index.html#productos">Tienda</a></li>
+          <li><a href="index.html#blog">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categorías</h4>
+        <ul>
+          <li><a href="products.html?cat=Facial">Facial</a></li>
+          <li><a href="products.html?cat=Corporal">Corporal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dirección</h4>
+        <ul>
+          <li>Bolivia</li>
+          <li>
+            <a class="icon-btn" href="https://www.google.com/maps/place/Av.+Humberto+Asin+Rivero/@-17.4394756,-66.1165578,17z/data=!4m6!3m5!1s0x93e371a2b713f2e7:0x5df23bd05a08fbbc!8m2!3d-17.4401686!4d-66.1164701!16s%2Fg%2F1hhxkpx2c?hl=es" target="_blank" rel="noopener" aria-label="Dirección">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Av. Humberto Asín Rivero
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4>¿Hablamos?</h4>
+        <a class="btn" href="https://wa.me/message/IVJ76WM4JTKIG1" target="_blank" rel="noopener">WhatsApp</a>
+        <div class="socials">
+          <a class="inst" href="https://www.instagram.com/gael.shop26/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+            </svg>
+          </a>
+          <a class="ttk" href="https://www.tiktok.com/@gael_shop26?_t=ZS-90aSSPW7mRY&_r=1" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M21 8.5a6.5 6.5 0 0 1-4.6-1.9V16a5 5 0 1 1-5-5 5.7 5.7 0 0 0 .4 0v3a2.5 2.5 0 1 0 2.5 2.5V2h3a6.5 6.5 0 0 0 3.7 6.5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">© 2025 Piel Divina — Todos los derechos reservados</div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/message/IVJ76WM4JTKIG1" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M19.11 17.36c-.28-.14-1.64-.8-1.89-.89-.25-.09-.43-.14-.61.14-.17.28-.7.89-.86 1.07-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.39-.82-.73-1.37-1.62-1.53-1.9-.16-.28-.02-.43.12-.57.12-.12.28-.32.43-.48.14-.16.18-.28.28-.46.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.46-.16 0-.34-.02-.52-.02s-.48.07-.73.34c-.25.28-.96.94-.96 2.29s.98 2.66 1.12 2.84c.14.18 1.93 2.94 4.68 4.12.65.28 1.16.45 1.56.58.65.21 1.24.18 1.71.11.52-.08 1.64-.67 1.87-1.31.23-.64.23-1.19.16-1.31-.07-.12-.26-.2-.54-.34z"/><path d="M26.62 5.37C24.2 2.93 20.97 1.6 17.6 1.6 9.91 1.6 3.7 7.82 3.7 15.5c0 2.45.64 4.83 1.87 6.94L3.2 30.4l8.14-2.12c2.05 1.12 4.36 1.71 6.72 1.71 7.7 0 13.9-6.22 13.9-13.9 0-3.32-1.3-6.44-3.64-8.86zM18.06 27.1c-2.2 0-4.34-.6-6.22-1.74l-.45-.27-4.84 1.26 1.3-4.71-.29-.48c-1.17-1.94-1.8-4.18-1.8-6.45 0-6.88 5.6-12.47 12.47-12.47 3.33 0 6.47 1.3 8.83 3.66 2.36 2.36 3.66 5.5 3.66 8.83 0 6.88-5.6 12.47-12.47 12.47z"/></svg>
+  </a>
+  <button id="toTop" class="to-top" aria-label="Volver arriba">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>

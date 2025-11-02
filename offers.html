@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ofertas | Piel Divina - Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html" aria-label="Inicio">
+          <img src="assets/logo.png" alt="Piel Divina" class="brand-logo"/>
+        </a>
+      </div>
+      <form id="searchForm" class="search" onsubmit="return false;">
+        <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+        <button type="button">Buscar</button>
+      </form>
+      <div class="actions">
+        <button class="icon" id="favoritesBtn" title="Favoritos">
+          <span>❤</span>
+          <span class="badge" id="favoritesCount">0</span>
+        </button>
+        <button class="icon" id="cartBtn" title="Carrito">
+          <span>🛒</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="menu container">
+      <div class="dropdown"><button class="dropbtn">Información</button></div>
+      <div class="dropdown"><button class="dropbtn">Ofertas</button></div>
+      <div class="dropdown"><button class="dropbtn">Facial</button></div>
+      <div class="dropdown"><button class="dropbtn">Corporal</button></div>
+      <div class="dropdown"><button class="dropbtn">Capilar</button></div>
+      <div class="dropdown"><button class="dropbtn">Maquillaje</button></div>
+      <div class="dropdown"><button class="dropbtn">Uñas</button></div>
+      <div class="dropdown"><button class="dropbtn">Accesorios</button></div>
+    </nav>
+  </header>
+
+  <section class="section container" id="ofertas-listing">
+    <h2>Ofertas</h2>
+    <div class="offers-layout">
+      <aside class="filters">
+        <div class="panel">
+          <h4>Ofertas</h4>
+          <p class="muted">Solo productos en oferta</p>
+        </div>
+        <div class="panel">
+          <h4>Buscar…</h4>
+          <input id="offersSearch" type="search" placeholder="Buscar…" aria-label="Buscar en ofertas">
+        </div>
+        <div class="panel">
+          <h4>Filtrar por marca</h4>
+          <div id="offersBrands" class="checks"></div>
+        </div>
+        <div class="panel">
+          <h4>Filtrar por precio</h4>
+          <label class="muted" for="offersPriceMin">Mínimo</label>
+          <input id="offersPriceMin" type="range" min="0" max="1000" step="1" aria-label="Precio mínimo">
+          <label class="muted" for="offersPriceMax">Máximo</label>
+          <input id="offersPriceMax" type="range" min="0" max="1000" step="1" aria-label="Precio máximo">
+          <div id="offersPriceVal" class="muted">Bs.0 - Bs.0</div>
+        </div>
+      </aside>
+      <main>
+        <div id="offersChips" class="chips"></div>
+        <div class="toolbar">
+          <span id="offersCount">0 resultados</span>
+          <div class="sorter">
+            <label for="offersSort" class="muted">Ordenar:</label>
+            <select id="offersSort">
+              <option value="relevance">Relevancia</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+              <option value="alpha_asc">Alfabético A–Z</option>
+              <option value="alpha_desc">Alfabético Z–A</option>
+            </select>
+          </div>
+        </div>
+        <div class="cards" id="offersListingGrid"></div>
+        <div class="center"><nav class="pagination" id="offersPagination" aria-label="Paginación"></nav></div>
+      </main>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container copyright">© 2025 Piel Divina | Demo</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
